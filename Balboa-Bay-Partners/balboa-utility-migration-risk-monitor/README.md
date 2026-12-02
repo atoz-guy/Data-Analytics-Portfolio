@@ -12,7 +12,7 @@ A series of SQL labs that simulate the data validation work done when a utility 
 | [Lab 02](sql-labs/Balboa_Lab02_Account_Status_Validation.sql) | Account Status Validation | Data profiling, `TRIM`, `LEN` vs `DATALENGTH`, safe `UPDATE`s, before/after change log | Complete |
 | [Lab 03](sql-labs/Balboa_Lab03_Migration_Exception_Report.sql) | Migration Exception Report | `CASE WHEN` classification, exception tracking table, guarded status `UPDATE`s, multi-table `JOIN` validation | Complete |
 | [Lab 04](sql-labs/Balboa_Lab04_Control_Validation.sql) | Migration Risk & Control Validation | Control testing, `GROUP BY CASE` summaries, pass-rate math with `NULLIF`, remediation tracking table, `BIT` verification gates, `UPDATE ... FROM ... JOIN` | Complete |
-| Lab 05 (`Balboa_Lab05_Risk_Scoring.sql`) | Risk Scoring | | Planned |
+| [Lab 05](sql-labs/Balboa_Lab05_Risk_Scoring.sql) | Risk Scoring & Prioritization | Likelihood × impact scoring, `CASE` severity bands, CTEs, risk register, control assignment history, evidence-gated `BIT` verification, inherent vs residual risk, `LEFT JOIN` outstanding-assessment reporting | Complete |
 | Lab 06 (`Balboa_Lab06_Remediation_Tracking.sql`) | Remediation Tracking | | Planned |
 | Lab 07 (`Balboa_Lab07_Management_Reporting.sql`) | Management Reporting | | Planned |
 
@@ -35,6 +35,11 @@ I found that account 1002 was Active in the legacy data and Inactive in the targ
 I tested C-001, which requires a documented approval reference for every resolved exception. Of the four exceptions I reviewed, two passed, one failed, and one didn't apply. That gave me a 66.67% pass rate across the three exceptions the control applied to.
 
 **Key finding:** EXC-002 failed because its original approval wasn't documented. I tracked the fix under REM-001 and closed it after confirming the corrective control was in place and had been independently tested. I left the original approval reference blank (`NULL`), so the report still shows **Historical Control Failure** and **Not Documented**. An auditor can see what was missing at the time and what was done to fix it. All approvals and verifications were simulated.
+
+### Lab 05: Risk Scoring & Prioritization
+I scored two migration risks with likelihood × impact and built a risk register. RISK-001 (an exception closed without documented approval) scored 16, and RISK-002 (source accounts still missing at go-live) scored 12. Both are High. RISK-002 had no control mapped to it, so I proposed and assigned C-002 (pre-go-live account reconciliation) and recorded the change in an assignment history table.
+
+**Key finding:** Mapping a control doesn't prove it reduces risk. I only lowered RISK-002's likelihood after C-002 passed both implementation and effectiveness checks, and I recorded each check's evidence in the same update as its verified flag. The risk owner then approved a residual score of 8 (Medium), a 4-point (33.33%) drop in the assessment score. The original inherent score stays unchanged in the register, and RISK-001 still shows as an outstanding assessment. All evidence and approvals were simulated.
 
 ## Documentation
 

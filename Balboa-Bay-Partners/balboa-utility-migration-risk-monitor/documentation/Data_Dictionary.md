@@ -122,6 +122,68 @@ Verification gates that must both pass before a remediation case can close.
 
 **Calculated columns (not stored):** `Control_Result` (Pass / Fail / Not Applicable), `Remediation_Priority` (High / Low / Pending), `Pass_Rate_Percent`, `Closure_Readiness`, `Original_Control_Assessment` and `Approval_Display` are produced in queries.
 
-## Labs 05–07
+## Lab 05: Risk Scoring & Prioritization
+
+### `#Risk_Register_Lab05`
+Registered risks with their inherent (before-control) likelihood and impact. Inherent values are never overwritten.
+
+| Column | Type | Description |
+|---|---|---|
+| `Risk_ID` | `VARCHAR(10)` | Primary key, for example `RISK-001` |
+| `Control_ID` | `VARCHAR(10)` | Control mapped to the risk; `NULL` until one is assigned |
+| `Risk_Description` | `VARCHAR(200)` | What could go wrong |
+| `Likelihood` | `INT` | Inherent likelihood, 1–5 |
+| `Impact` | `INT` | Inherent impact, 1–5 |
+
+Sample data: 2 rows (RISK-001 scores 16, RISK-002 scores 12).
+
+### `#Control_Assignment_History_Lab05`
+Record of control assignments, so the original missing-control finding is preserved.
+
+| Column | Type | Description |
+|---|---|---|
+| `Change_ID` | `VARCHAR(10)` | Primary key, for example `CHG-001` |
+| `Risk_ID` | `VARCHAR(10)` | Risk whose control changed |
+| `Previous_Control_ID` | `VARCHAR(10)` | Control before the change (`NULL` = none mapped) |
+| `New_Control_ID` | `VARCHAR(10)` | Control after the change |
+| `Change_Reason` | `VARCHAR(200)` | Why the control was assigned |
+| `Approved_By` | `VARCHAR(100)` | Who approved the assignment (simulated) |
+| `Approval_Reference` | `VARCHAR(50)` | Approval reference (simulated) |
+| `Approval_Date` | `DATETIME2(0)` | When it was approved (fictional date) |
+
+### `#Control_Verification_Lab05`
+Implementation and effectiveness checks for a control, with their evidence. Each verified flag is set in the same update as its evidence.
+
+| Column | Type | Description |
+|---|---|---|
+| `Control_ID` | `VARCHAR(10)` | Primary key; the control being verified |
+| `Risk_ID` | `VARCHAR(10)` | Risk the control addresses |
+| `Implementation_Verified` | `BIT` | 1 = control confirmed in place, 0 = not verified |
+| `Effectiveness_Verified` | `BIT` | 1 = control confirmed to work, 0 = not verified |
+| `Implementation_Verified_By` | `VARCHAR(100)` | Who verified implementation (simulated) |
+| `Implementation_Verification_Method` | `VARCHAR(300)` | How it was verified |
+| `Implementation_Evidence_Reference` | `VARCHAR(100)` | Evidence reference (simulated) |
+| `Effectiveness_Verified_By` | `VARCHAR(100)` | Who tested effectiveness (simulated) |
+| `Effectiveness_Test_Method` | `VARCHAR(300)` | How it was tested |
+| `Effectiveness_Test_Result` | `VARCHAR(300)` | What the test showed |
+| `Effectiveness_Evidence_Reference` | `VARCHAR(100)` | Evidence reference (simulated) |
+
+### `#Residual_Risk_Approval_Lab05`
+Risk owner decisions on residual (after-control) risk, stored separately from the register.
+
+| Column | Type | Description |
+|---|---|---|
+| `Risk_ID` | `VARCHAR(10)` | Primary key; links to `#Risk_Register_Lab05` |
+| `Proposed_Residual_Likelihood` | `INT` | Residual likelihood, 1–5 |
+| `Proposed_Residual_Impact` | `INT` | Residual impact, 1–5 |
+| `Approval_Status` | `VARCHAR(30)` | For example `Approved` |
+| `Approved_By` | `VARCHAR(100)` | Risk owner (simulated) |
+| `Approval_Reference` | `VARCHAR(50)` | Approval reference (simulated) |
+| `Approval_Date` | `DATETIME2(0)` | When it was approved (fictional date) |
+| `Approval_Reason` | `VARCHAR(300)` | Why the reduction was approved |
+
+**Calculated columns (not stored):** `Risk_Score` / `Inherent_Risk_Score` (likelihood × impact), `Risk_Severity` (Critical ≥ 17, High ≥ 10, Medium ≥ 5, Low < 5), `Residual_Risk_Score`, `Risk_Score_Reduction`, `Risk_Score_Reduction_Percent`, `Assessment_Status` and `Review_Priority` are produced in queries.
+
+## Labs 06–07
 
 Tables will be added here as each lab is written.
