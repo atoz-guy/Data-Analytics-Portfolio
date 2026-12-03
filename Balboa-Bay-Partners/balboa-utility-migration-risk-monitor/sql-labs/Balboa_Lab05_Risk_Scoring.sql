@@ -1340,6 +1340,22 @@ LEFT JOIN #Residual_Risk_Approval_Lab05 AS A
     ON R.Risk_ID = A.Risk_ID;
 
 
+
+-- FINAL EVIDENCE INTEGRITY CHECK
+
+SELECT
+    Control_ID,
+    Implementation_Verified,
+    Implementation_Evidence_Reference,
+    Effectiveness_Verified,
+    Effectiveness_Evidence_Reference
+FROM #Control_Verification_Lab05
+WHERE Control_ID = 'C-002';
+
+
+
+
+
 -- ============================================================
 -- FINAL LAB 05 SUMMARY
 -- ============================================================
