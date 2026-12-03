@@ -122,6 +122,7 @@ folders and case studies.
 
 | Folder | Project | Tools | Status |
 |---|---|---|---|
+| [BCG-Campaign-Performance-Analysis](BCG-Campaign-Performance-Analysis/) | [Which Channel Wins New Customers?](BCG-Campaign-Performance-Analysis/): BCG job simulation on Forage. Analyzed one week of simulated multi-channel ad campaign data (500 interactions) and recommended prioritizing Email, with Campaign B converting 64.5% of new customers. | Excel (pivot tables), PowerPoint | Complete |
 | [Balboa-Bay-Partners](Balboa-Bay-Partners/) | [Utility Migration Risk Monitor](Balboa-Bay-Partners/balboa-utility-migration-risk-monitor/): SQL validation labs simulating a legacy CIS to SAP / cloud migration for a utility | SQL Server (T-SQL) | In progress |
 | [SDI_skills_development_initiative](SDI_skills_development_initiative/) | [Retail Capstone: Why Did Profit Fall When Revenue Grew?](SDI_skills_development_initiative/Retail-Capstone/): used SQL, Excel, Python and Power BI to find out why 2025 profit fell 6.8% while revenue grew 12.0%. Found two main causes: heavy Midwest discounts and a spike in Kelvane brand returns. | SQL, Excel, Python, Power BI | Complete |
 
