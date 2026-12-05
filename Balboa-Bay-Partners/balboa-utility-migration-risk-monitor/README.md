@@ -16,6 +16,15 @@ A series of SQL labs that simulate the data validation work done when a utility 
 | Lab 06 (`Balboa_Lab06_Remediation_Tracking.sql`) | Remediation Tracking | | Planned |
 | Lab 07 (`Balboa_Lab07_Management_Reporting.sql`) | Management Reporting | | Planned |
 
+### Power BI Reporting and Control Testing
+
+| Script | Purpose |
+|---|---|
+| [Power BI Reporting & Validation](sql-labs/Balboa_PowerBI_Reporting_and_Validation.sql) | Creates the `BalboaBayPartners` database and the reporting views (`vw_*`) the Power BI report reads from |
+| [Step 17: Control Acceptance Tests](sql-labs/Balboa_LabStep17_Control_Acceptance_Tests.sql) | Negative and positive tests of control C-001: a resolved exception with no approval reference fails, one with a reference passes. Uses an isolated table variable, so reporting data isn't changed |
+
+The [Power BI report](power-bi/Balboa_Power_BI_Report.pbix) turns those views into a migration risk dashboard: completeness, account reconciliation, data quality, control test results, remediation and risk scores.
+
 ### Lab 01: Account Reconciliation & Validation
 I compared the account IDs in the legacy and target systems to see which accounts were missing and which showed up unexpectedly.
 
@@ -45,6 +54,7 @@ I scored two migration risks with likelihood × impact and built a risk register
 
 - [Business Requirements](documentation/Business_Requirements.md): what the validation work must prove, and what's in and out of scope
 - [Data Dictionary](documentation/Data_Dictionary.md): every table and column used in the labs
+- [Management Summary](documentation/Balboa_Bay_Partners_Summary.docx) (Word): Milestone 1 findings, recommendations and go-live decision
 
 ## Approach
 
@@ -61,13 +71,15 @@ Each lab follows the same pattern:
 balboa-utility-migration-risk-monitor/
 ├── sql-labs/        SQL validation labs (T-SQL)
 ├── data/            Sample datasets (coming soon)
-├── power-bi/        Risk dashboard (coming soon)
-├── documentation/   Business requirements and data dictionary
+├── power-bi/        Power BI risk dashboard (.pbix)
+├── documentation/   Business requirements, data dictionary and management summary
 └── evidence/        Query result screenshots (coming soon)
 ```
 
 ## How to Run
 
 The labs use SQL Server temporary tables (`#table`), so they need no database setup. Open any `.sql` file in SSMS or Azure Data Studio and run it top to bottom. Each step lists its expected result in the comments.
+
+The Power BI reporting script is different: it creates a real `BalboaBayPartners` database with tables and views. Run it before opening the `.pbix` file in Power BI Desktop, and point the report at your own SQL Server instance if prompted.
 
 *Requires SQL Server 2017+ (for `TRIM()`).*
