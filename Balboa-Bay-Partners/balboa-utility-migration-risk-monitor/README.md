@@ -1,8 +1,69 @@
-# Balboa Utility Migration Risk Monitor
+# Utility Migration Risk & Controls Monitor
 
-A series of SQL labs that simulate the data validation work done when a utility moves customer data from a legacy Customer Information System (CIS) to a modern platform such as SAP. Each lab finds a different kind of migration risk, checks it with SQL, and documents the results the way a consulting validation report would.
+**Independent Portfolio Project – Utility Migration Governance Scenario**
 
-> Independent learning project. Not affiliated with or endorsed by Balboa Bay Partners. All data is fictional. 
+## Project Overview
+
+Following a conversation with representatives from Balboa Bay Partners at a San Diego Workforce Partnership event, I developed a fictional utility migration scenario to better understand how data analytics, governance, risk management, and business intelligence can support complex technology transformations.
+
+The project demonstrates a structured approach to identifying migration discrepancies, investigating exceptions, validating controls, monitoring remediation, and communicating outstanding risks to management.
+
+## Technologies Used
+
+- Microsoft SQL Server and SQL Server Management Studio
+- SQL reporting views and validation queries
+- Microsoft Power BI
+- Risk assessment and control testing methodologies
+
+## Key Capabilities
+
+1. **Account Reconciliation:** Identify matched, missing, and unexpected accounts.
+2. **Data Quality Validation:** Assess and standardize legacy status values.
+3. **Exception Management:** Document investigation outcomes and simulated approvals.
+4. **Control Testing:** Identify exceptions closed without required approval references.
+5. **Remediation Verification:** Record implementation and effectiveness testing.
+6. **Risk Reporting:** Compare inherent and approved residual risk.
+7. **Executive Dashboard:** Present findings, supporting records, and recommended management actions.
+
+## Demonstration Results
+
+| Indicator | Result |
+|---|---|
+| Migration completeness | 75% |
+| Expected accounts missing | 1 |
+| Unexpected target accounts | 1 |
+| Control C-001 outcomes | 2 Pass, 1 Fail, 1 Not Applicable |
+| Remediation verification | 1 Verified |
+| High inherent risks | 2 |
+| Residual risk assessment requiring management attention | RISK-001 |
+
+*Results are based on a small demonstration dataset of 4 expected accounts.*
+
+**Management conclusion:** Further Review Required.
+
+The demonstration does not establish migration production readiness.
+
+## Testing
+
+The project includes positive and negative tests of the approval-reference validation rule, demonstrating the expected pass and fail behavior.
+
+These tests do not verify approval authenticity or constitute complete end-to-end production testing.
+
+## Potential Business Value
+
+The framework could be adapted to support migration reconciliation, quality assurance, exception monitoring, control validation, and client-facing management reporting.
+
+Actual adoption would require understanding the organization's requirements, authorized data sources, governance practices, and operational environment.
+
+## What I Learned
+
+- Row counts alone can hide problems: both systems had four records, but one account was missing and one was unexpected.
+- Mapping a control to a risk doesn't prove it reduces that risk. I lowered a residual score only after the control passed implementation and effectiveness checks with recorded evidence.
+- Keeping the inherent score and the historical control failure visible, rather than overwriting them, gives management and auditors an honest record of what happened and what was fixed.
+
+## How the Project Was Built
+
+A series of SQL labs simulates the data validation work done when a utility moves customer data from a legacy Customer Information System (CIS) to a modern platform such as SAP. Each lab finds a different kind of migration risk, checks it with SQL, and documents the results the way a consulting validation report would.
 
 ## SQL Labs
 
@@ -83,3 +144,9 @@ The labs use SQL Server temporary tables (`#table`), so they need no database se
 The Power BI reporting script is different: it creates a real `BalboaBayPartners` database with tables and views. Run it before opening the `.pbix` file in Power BI Desktop, and point the report at your own SQL Server instance if prompted.
 
 *Requires SQL Server 2017+ (for `TRIM()`).*
+
+## Project Scope and Disclaimer
+
+This project was developed independently for learning and portfolio purposes.
+
+All data, approvals, exceptions, and scenarios are fictional or simulated. The project was not commissioned, reviewed, or endorsed by Balboa Bay Partners, and it does not represent findings about the company or its clients.
