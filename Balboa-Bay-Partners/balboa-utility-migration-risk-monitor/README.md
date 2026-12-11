@@ -1,10 +1,12 @@
 # Utility Migration Risk & Controls Monitor
 
-**Independent Portfolio Project – Utility Migration Governance Scenario**
+**Independent Proof of Concept – Utility Migration Governance Scenario**
+
+![Migration Risk & Controls dashboard](evidence/03-dashboard.png)
 
 ## Project Overview
 
-Following a conversation with representatives from Balboa Bay Partners at a San Diego Workforce Partnership event, I developed a fictional utility migration scenario to better understand how data analytics, governance, risk management, and business intelligence can support complex technology transformations.
+Following a conversation with representatives from Balboa Bay Partners at a San Diego Workforce Partnership event, I built a proof of concept around a fictional utility migration scenario to better understand how data analytics, governance, risk management, and business intelligence can support complex technology transformations.
 
 The project demonstrates a structured approach to identifying migration discrepancies, investigating exceptions, validating controls, monitoring remediation, and communicating outstanding risks to management.
 
@@ -24,6 +26,30 @@ The project demonstrates a structured approach to identifying migration discrepa
 5. **Remediation Verification:** Record implementation and effectiveness testing.
 6. **Risk Reporting:** Compare inherent and approved residual risk.
 7. **Executive Dashboard:** Present findings, supporting records, and recommended management actions.
+
+## Report Walkthrough
+
+The Power BI report has seven pages. These are the four that carry the findings, plus one showing how the dashboard filters.
+
+**Project Purpose:** what the project is and who it was prepared for.
+
+![Project Purpose page](evidence/01-project-purpose.png)
+
+**Executive Summary:** the readiness decision, outstanding items, and recommended management actions.
+
+![Executive Summary page](evidence/02-executive-summary.png)
+
+**Risk & Controls Dashboard:** completeness, reconciliation, data quality, control test results, remediation, and inherent vs. residual risk. It is shown at the top of this page.
+
+**Detail Registers:** the exception investigation and risk assessment records behind the dashboard.
+
+![Detail Registers page](evidence/04-detail-registers.png)
+
+**Cross-filtering:** clicking the failed C-001 result filters the page to the exception behind it (EXC-002).
+
+![Dashboard filtered to the failed control](evidence/05-cross-filter.png)
+
+The remaining pages (Potential Business Value, My Motivation, and Collaboration & Next Steps) explain why I built the project and how the approach could be used.
 
 ## Demonstration Results
 
@@ -84,7 +110,7 @@ A series of SQL labs simulates the data validation work done when a utility move
 | [Power BI Reporting & Validation](sql-labs/Balboa_PowerBI_Reporting_and_Validation.sql) | Creates the `BalboaBayPartners` database and the reporting views (`vw_*`) the Power BI report reads from |
 | [Step 17: Control Acceptance Tests](sql-labs/Balboa_LabStep17_Control_Acceptance_Tests.sql) | Negative and positive tests of control C-001: a resolved exception with no approval reference fails, one with a reference passes. Uses an isolated table variable, so reporting data isn't changed |
 
-The [Power BI report](power-bi/Balboa_Power_BI_Report.pbix) turns those views into a migration risk dashboard: completeness, account reconciliation, data quality, control test results, remediation and risk scores.
+The seven-page [Power BI report](power-bi/Balboa_Power_BI_Report.pbix) turns those views into a migration risk dashboard: completeness, account reconciliation, data quality, control test results, remediation and risk scores.
 
 ### Lab 01: Account Reconciliation & Validation
 I compared the account IDs in the legacy and target systems to see which accounts were missing and which showed up unexpectedly.
@@ -134,7 +160,7 @@ balboa-utility-migration-risk-monitor/
 ├── data/            Sample datasets (coming soon)
 ├── power-bi/        Power BI risk dashboard (.pbix)
 ├── documentation/   Business requirements, data dictionary and management summary
-└── evidence/        Query result screenshots (coming soon)
+└── evidence/        Power BI report screenshots
 ```
 
 ## How to Run
